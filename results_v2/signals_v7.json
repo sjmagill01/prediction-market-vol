@@ -1,0 +1,95 @@
+{
+ "leadlag": {
+  "n_trades": 57091,
+  "mean_b_hat": 0.14930339437370366,
+  "sharpe_gross": 1.052735129520069,
+  "sharpe_net": -50.689741576891116,
+  "hit_rate": 0.5214562354763749,
+  "frac_active": 0.4522604263369007,
+  "mean_pnl_gross_bps": 4.280009108265751,
+  "mean_pnl_net_bps": -198.12556269814857,
+  "max_dd_gross": 1.2142857142857153,
+  "perm_pvalue_gross": 0.0,
+  "perm_pvalue_net": 1.0,
+  "break_even_half_spread_cents": 0.009372186509257148,
+  "cost_model": {
+   "kalshi_spread_half": 0.01,
+   "kalshi_fee_rate": 0.07
+  }
+ },
+ "gapmr": {
+  "n_trades": 283,
+  "mean_rho_train": 0.6664309645737411,
+  "sharpe_gross": 6.22064680230159,
+  "sharpe_net": 2.970297071354786,
+  "hit_rate": 1.0,
+  "mean_pnl_gross_bps": 617.3674911660778,
+  "mean_pnl_net_bps": 274.1517667844523,
+  "max_dd_gross": 0.0,
+  "perm_pvalue_gross": 0.0,
+  "perm_pvalue_net": 0.0,
+  "cost_model": {
+   "pm_spread_half": 0.005,
+   "kalshi_spread_half": 0.01,
+   "kalshi_fee_rate": 0.07
+  }
+ },
+ "vrp_polymarket": {
+  "n_markets": 3382,
+  "venue": "polymarket",
+  "mean_ratio": 1.2632354402872954,
+  "median_ratio": 0.6065586666666667,
+  "sharpe_gross": 0.1530397360146558,
+  "sharpe_net": -0.38565931063321374,
+  "hit_rate_gross": 0.30213270142180093,
+  "mean_payoff_gross_bps": 307.8114395734597,
+  "perm_pvalue_gross": 0.0,
+  "cost_model": {
+   "spread_half": 0.005,
+   "rebal_delta_frac": 0.1
+  }
+ },
+ "intensity_polymarket": {
+  "n_markets": 3382,
+  "n_obs": 302886,
+  "venue": "polymarket",
+  "phi_hat": 0.7569980261568375,
+  "median_log_lambda": -4.603165996823403,
+  "mean_vol_payoff_high": -0.0006223298845834534,
+  "mean_vol_payoff_low": -0.001689707061666277,
+  "sharpe_high": -0.4544267610460203,
+  "sharpe_low": -1.6244476672939068,
+  "sharpe_unconditional": -0.9502923256964554,
+  "perm_pvalue_diff": 0.0,
+  "lift_bps": 10.673771770828237
+ },
+ "vrp_kalshi": {
+  "n_markets": 27465,
+  "venue": "kalshi",
+  "mean_ratio": 3.697259438940904,
+  "median_ratio": 0.8896233974358974,
+  "sharpe_gross": 0.3786788192342417,
+  "sharpe_net": 0.17294544112723934,
+  "hit_rate_gross": 0.4871388998812822,
+  "mean_payoff_gross_bps": 1258.9761278195488,
+  "perm_pvalue_gross": 0.0,
+  "cost_model": {
+   "spread_half": 0.01,
+   "rebal_delta_frac": 0.1
+  }
+ },
+ "intensity_kalshi": {
+  "n_markets": 27465,
+  "n_obs": 723423,
+  "venue": "kalshi",
+  "phi_hat": 0.6069916837479237,
+  "median_log_lambda": -3.3750510564705514,
+  "mean_vol_payoff_high": -0.002358336141980075,
+  "mean_vol_payoff_low": 0.0014935463951402696,
+  "sharpe_high": -0.6866066653582624,
+  "sharpe_low": 0.3144159110559125,
+  "sharpe_unconditional": -0.10426622330374322,
+  "perm_pvalue_diff": 1.0,
+  "lift_bps": -38.51882537120345
+ }
+}

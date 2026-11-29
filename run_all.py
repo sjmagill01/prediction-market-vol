@@ -74,6 +74,13 @@ def v65_cluster():
         raise RuntimeError("V6.5 clustering failed")
 
 
+def v7_signals():
+    """Walk-forward signal analysis: lead-lag, gap MR, VRP, intensity."""
+    from analysis import signals_v7
+    if signals_v7.main([]):
+        raise RuntimeError("V7 signals failed")
+
+
 PHASES = [
     ("v1", v1_data),
     ("v2", v2_empirics),
@@ -82,6 +89,7 @@ PHASES = [
     ("v5", v5_bridge),
     ("v6", v6_docs),
     ("v65", v65_cluster),
+    ("v7", v7_signals),
 ]
 
 

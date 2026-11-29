@@ -603,6 +603,92 @@ for _lbl, _f, _bucket, _field, _q, _tol in [
         _q, _tol))
 
 
+# ---- V7 signal analysis (analysis/signals_v7.py, results_v2/signals_v7.json)
+# Walk-forward lead-lag, gap MR, VRP, and intensity signals with
+# transaction cost models and permutation tests.
+CLAIMS += [
+    # lead-lag
+    Claim("V7 leadlag n_trades",
+          _jscalar("signals_v7.json", ("leadlag", "n_trades")), 57091, 0),
+    Claim("V7 leadlag sharpe gross",
+          _jscalar("signals_v7.json", ("leadlag", "sharpe_gross")),
+          1.053, 0.001),
+    Claim("V7 leadlag sharpe net",
+          _jscalar("signals_v7.json", ("leadlag", "sharpe_net")),
+          -50.690, 0.001),
+    Claim("V7 leadlag hit rate",
+          _jscalar("signals_v7.json", ("leadlag", "hit_rate")),
+          0.521, 0.001),
+    Claim("V7 leadlag frac active",
+          _jscalar("signals_v7.json", ("leadlag", "frac_active")),
+          0.452, 0.001),
+    Claim("V7 leadlag break-even half-spread",
+          _jscalar("signals_v7.json",
+                   ("leadlag", "break_even_half_spread_cents")),
+          0.0094, 0.0001),
+    # gap mean reversion
+    Claim("V7 gapmr n_trades",
+          _jscalar("signals_v7.json", ("gapmr", "n_trades")), 283, 0),
+    Claim("V7 gapmr sharpe gross",
+          _jscalar("signals_v7.json", ("gapmr", "sharpe_gross")),
+          6.221, 0.001),
+    Claim("V7 gapmr sharpe net",
+          _jscalar("signals_v7.json", ("gapmr", "sharpe_net")),
+          2.970, 0.001),
+    Claim("V7 gapmr hit rate",
+          _jscalar("signals_v7.json", ("gapmr", "hit_rate")), 1.0, 0.001),
+    Claim("V7 gapmr mean rho train",
+          _jscalar("signals_v7.json", ("gapmr", "mean_rho_train")),
+          0.666, 0.001),
+    # VRP polymarket
+    Claim("V7 vrp PM n_markets",
+          _jscalar("signals_v7.json", ("vrp_polymarket", "n_markets")),
+          3382, 0),
+    Claim("V7 vrp PM mean ratio",
+          _jscalar("signals_v7.json", ("vrp_polymarket", "mean_ratio")),
+          1.263, 0.001),
+    Claim("V7 vrp PM sharpe gross",
+          _jscalar("signals_v7.json", ("vrp_polymarket", "sharpe_gross")),
+          0.153, 0.001),
+    Claim("V7 vrp PM sharpe net",
+          _jscalar("signals_v7.json", ("vrp_polymarket", "sharpe_net")),
+          -0.386, 0.001),
+    # VRP kalshi
+    Claim("V7 vrp Kalshi n_markets",
+          _jscalar("signals_v7.json", ("vrp_kalshi", "n_markets")),
+          27465, 0),
+    Claim("V7 vrp Kalshi mean ratio",
+          _jscalar("signals_v7.json", ("vrp_kalshi", "mean_ratio")),
+          3.697, 0.001),
+    Claim("V7 vrp Kalshi sharpe gross",
+          _jscalar("signals_v7.json", ("vrp_kalshi", "sharpe_gross")),
+          0.379, 0.001),
+    Claim("V7 vrp Kalshi sharpe net",
+          _jscalar("signals_v7.json", ("vrp_kalshi", "sharpe_net")),
+          0.173, 0.001),
+    # intensity polymarket
+    Claim("V7 intensity PM n_markets",
+          _jscalar("signals_v7.json",
+                   ("intensity_polymarket", "n_markets")), 3382, 0),
+    Claim("V7 intensity PM phi hat",
+          _jscalar("signals_v7.json",
+                   ("intensity_polymarket", "phi_hat")), 0.757, 0.001),
+    Claim("V7 intensity PM lift bps",
+          _jscalar("signals_v7.json",
+                   ("intensity_polymarket", "lift_bps")), 10.7, 0.1),
+    # intensity kalshi
+    Claim("V7 intensity Kalshi n_markets",
+          _jscalar("signals_v7.json",
+                   ("intensity_kalshi", "n_markets")), 27465, 0),
+    Claim("V7 intensity Kalshi phi hat",
+          _jscalar("signals_v7.json",
+                   ("intensity_kalshi", "phi_hat")), 0.607, 0.001),
+    Claim("V7 intensity Kalshi lift bps",
+          _jscalar("signals_v7.json",
+                   ("intensity_kalshi", "lift_bps")), -38.5, 0.1),
+]
+
+
 def main() -> int:
     strict = "--strict" in sys.argv
     if not CLAIMS:
