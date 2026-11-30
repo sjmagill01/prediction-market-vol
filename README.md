@@ -272,6 +272,54 @@ every venue comparison into a controlled experiment.
   closes are hours apart and naive daily alignment manufactures a spurious
   lead (see NOTES.md).
 
+## Are these patterns tradeable? Walk-forward signal analysis
+
+The empirical patterns above (lead-lag, persistent gaps, excess variance,
+intensity clustering) look like alpha sources. V7 tests each one as a
+walk-forward trading signal with explicit transaction costs and permutation
+tests.
+
+**Lead-lag (hourly, cross-venue).** Polymarket's one-hour lead over Kalshi
+(coefficient 0.24, t = 58 from the bridge analysis) is a real predictive
+signal: walk-forward Sharpe 1.05 gross on 57,091 trades, 52.1% hit rate on
+active signals (45.2% of hours pass the MAD filter), permutation p = 0.0.
+But Kalshi's 1-cent half-spread destroys it: break-even half-spread is
+0.0094 cents, two orders of magnitude below actual costs, giving a net Sharpe
+of -50.7. The alpha is statistically real but economically inaccessible at
+current tick sizes.
+
+**Gap mean reversion (daily, cross-venue).** The 4.6-day gap half-life
+translates to a walk-forward gap-MR strategy: expanding-window AR(1)
+estimation per pair, trade when the z-score exceeds 1.5 sigma, exit on
+reversion. Sharpe 6.22 gross, 2.97 net (after Polymarket and Kalshi
+half-spreads), 283 trades, permutation p = 0.0 for both. The 100% hit rate
+reflects resolution convergence: both markets resolve to the same outcome,
+forcing any gap to zero eventually. The mean trained rho is 0.67, confirming
+the walk-forward estimator tracks the in-sample AR(1) of 0.86 with
+appropriate shrinkage.
+
+**Variance risk premium (per-venue).** Each resolved market's
+realized-to-implied variance ratio (realized sum-of-squared-dp divided by
+the p(1-p) budget) is a one-shot VRP trade: go long vol if the ratio
+exceeds 1 (realized > implied), short if below. On Kalshi (27,465 markets):
+mean ratio 3.70, Sharpe 0.38 gross, 0.17 net. On Polymarket (3,382
+markets): mean ratio 1.26, Sharpe 0.15 gross, -0.39 net. Both have
+permutation p = 0.0 gross, but only Kalshi survives costs, and barely.
+
+**Stochastic intensity conditioning (per-venue).** The SLV model's
+log-intensity lambda_t is AR(1) persistent (phi = 0.76 on Polymarket, 0.61
+on Kalshi). Conditioning VRP trades on high vs low current intensity:
+Polymarket high-intensity markets earn 10.7 bps more than low-intensity
+(permutation p = 0.0 for the difference), but both are negative in
+expectation. On Kalshi the conditioning provides no lift (-38.5 bps,
+p = 1.0). Intensity persistence is real but does not rescue the VRP signal.
+
+All signals use expanding-window walk-forward splits by market resolution
+date, 1,000-permutation sign-shuffle tests, and venue-specific cost models
+(Kalshi: 1-cent half-spread + 7% profit fee; Polymarket: 0.5-cent
+half-spread). 13 oracle-gate tests validate every estimator on synthetic
+data before real results are trusted.
+
 ## What "implied volatility" can mean here
 
 - `p(1-p)` is a genuine model-free implied integrated variance, quoted by
@@ -295,7 +343,7 @@ every venue comparison into a controlled experiment.
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt   # Windows
 
-python run_all.py --list      # phases v1 (data pull) .. v65 (clustering)
+python run_all.py --list      # phases v1 (data pull) .. v7 (signals)
 python run_all.py             # rebuild everything, in order
 python run_all.py --only v2   # one phase
 
@@ -323,9 +371,11 @@ analysis/bridge_v5.py     cross-venue pair table, gap/budget/power/lead-lag
 analysis/figures_v6.py    every figure above, from results_v2/ only
 analysis/cluster_v65.py   outcome-free fingerprints, EM-GMM, per-cluster
                           power fits and the partitioned SLV gate
+analysis/signals_v7.py    walk-forward signal analysis: lead-lag, gap MR,
+                          VRP, intensity; cost models and permutation tests
 pull_v2.py             resumable two-venue pull (scan, bars, tags, verify)
 pull_v5_hourly.py      hourly top-up for the 82 bridge pairs
-run_all.py             one-command driver, phases v1-v6
+run_all.py             one-command driver, phases v1-v7
 check_docs.py          claims registry: doc numbers recomputed or the build fails
 pmdata/                venue adapters (shared with the v1 build)
 tests/                 parser fixtures + simulation-oracle gates
